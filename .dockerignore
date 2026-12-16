@@ -1,0 +1,13 @@
+.git
+.agents
+.aws
+.codex
+.venv
+models
+data
+frontend/node_modules
+frontend/dist
+test-results
+__pycache__
+.pytest_cache
+.env

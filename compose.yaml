@@ -1,0 +1,130 @@
+name: ledgerlens
+x-app: &app
+  image: ledgerlens-backend:local
+  build:
+    context: .
+    dockerfile: deploy/backend.Dockerfile
+  environment:
+    API_KEY: ${API_KEY:?Set API_KEY in .env}
+    DATABASE_URL: postgresql+psycopg://ledgerlens:${POSTGRES_PASSWORD:-ledgerlens}@postgres:5432/ledgerlens
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    LLM_URL: http://llm:8080/v1
+    LLM_MODEL: invoice-extractor
+    OCR_URL: http://ocr:8081
+    OCR_TIMEOUT: "180"
+    DATA_DIR: /data
+    MODEL_CACHE: /models
+    HF_HOME: /models/huggingface
+    HF_HUB_OFFLINE: "1"
+    OCR_THREADS: "2"
+  volumes:
+    - documents:/data
+    - ./models:/models:ro
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+    qdrant: {condition: service_started}
+  restart: unless-stopped
+services:
+  frontend:
+    image: ledgerlens-frontend:local
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+    restart: unless-stopped
+    mem_limit: 128m
+    ports: ["127.0.0.1:8000:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+  api:
+    <<: *app
+    mem_limit: 2g
+    ports: ["127.0.0.1:8001:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  worker:
+    <<: *app
+    mem_limit: 6g
+    command: ["celery", "-A", "app.jobs:celery", "worker", "--loglevel=info", "--concurrency=2", "--max-tasks-per-child=50"]
+    depends_on:
+      api: {condition: service_healthy}
+      llm: {condition: service_healthy}
+      ocr: {condition: service_healthy}
+  scheduler:
+    <<: *app
+    command: ["celery", "-A", "app.jobs:celery", "beat", "--loglevel=info", "--schedule=/data/celerybeat-schedule"]
+    depends_on:
+      api: {condition: service_healthy}
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:15432:5432"]
+    environment:
+      POSTGRES_USER: ledgerlens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ledgerlens}
+      POSTGRES_DB: ledgerlens
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledgerlens"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:16379:6379"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:16333:6333"]
+    volumes: ["qdrant:/qdrant/storage"]
+  ocr:
+    image: ledgerlens-ocr:local
+    build:
+      context: .
+      dockerfile: deploy/ocr.Dockerfile
+    restart: unless-stopped
+    mem_limit: 4g
+    ports: ["127.0.0.1:18081:8081"]
+    environment:
+      API_KEY: ${API_KEY:?Set API_KEY in .env}
+      INDRA_OCR_MODEL_DIR: /models/indra
+      OCR_THREADS: "2"
+      HF_HUB_OFFLINE: "1"
+    volumes: ["./models/indra:/models/indra:ro"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/health')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+  llm:
+    image: ledgerlens-llm:local
+    build:
+      context: .
+      dockerfile: deploy/llm.Dockerfile
+    restart: unless-stopped
+    mem_limit: 8g
+    ports: ["127.0.0.1:18080:8080"]
+    volumes:
+      - ./models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf:/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+volumes:
+  documents:
+  postgres:
+  redis:
+  qdrant:
