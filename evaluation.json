@@ -1,0 +1,969 @@
+{
+  "status": "complete",
+  "dataset": "Synthetic English fixtures, one invoice template plus missing-fields case; not a production benchmark",
+  "hardware": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpu_count": 16,
+  "fields_correct": 88,
+  "field_count": 88,
+  "field_accuracy": 1.0,
+  "valid_documents": 11,
+  "document_success_rate": 1.0,
+  "document_failure_rate": 0.0,
+  "mean_document_seconds": 32.75936363636364,
+  "expected_corrupt_rejections": 1,
+  "results": [
+    {
+      "file": "invoice.pdf",
+      "expected_invalid": false,
+      "processing_seconds": 0.011,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "amount": "100.00"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-1042",
+            "cell": null
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Acme Services",
+            "cell": null
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Customer name: Northstar Ltd",
+            "cell": null
+          },
+          "currency": {
+            "page": 1,
+            "quote": "Currency: USD",
+            "cell": null
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": null
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": null
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50.00",
+            "cell": null
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": null
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "Subtotal: 100.00",
+            "cell": null
+          },
+          "tax": {
+            "page": 1,
+            "quote": "Tax: 10.00",
+            "cell": null
+          },
+          "total": {
+            "page": 1,
+            "quote": "Total: 110.00",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 53.53
+    },
+    {
+      "file": "invoice.png",
+      "expected_invalid": false,
+      "processing_seconds": 0.732,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "amount": "100.00"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-1042",
+            "cell": null
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Acme Services",
+            "cell": null
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Customer name: Northstar Ltd",
+            "cell": null
+          },
+          "currency": {
+            "page": 1,
+            "quote": "Currency: USD",
+            "cell": null
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": null
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": null
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50.00",
+            "cell": null
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": null
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "Subtotal: 100.00",
+            "cell": null
+          },
+          "tax": {
+            "page": 1,
+            "quote": "Tax: 10.00",
+            "cell": null
+          },
+          "total": {
+            "page": 1,
+            "quote": "Total: 110.00",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 51.946
+    },
+    {
+      "file": "invoice.jpg",
+      "expected_invalid": false,
+      "processing_seconds": 0.081,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "amount": "100.00"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-1042",
+            "cell": null
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Acme Services",
+            "cell": null
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Customer name: Northstar Ltd",
+            "cell": null
+          },
+          "currency": {
+            "page": 1,
+            "quote": "Currency: USD",
+            "cell": null
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": null
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": null
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50.00",
+            "cell": null
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": null
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "Subtotal: 100.00",
+            "cell": null
+          },
+          "tax": {
+            "page": 1,
+            "quote": "Tax: 10.00",
+            "cell": null
+          },
+          "total": {
+            "page": 1,
+            "quote": "Total: 110.00",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 50.796
+    },
+    {
+      "file": "invoice.tiff",
+      "expected_invalid": false,
+      "processing_seconds": 0.081,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "amount": "100.00"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-1042",
+            "cell": null
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Acme Services",
+            "cell": null
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Customer name: Northstar Ltd",
+            "cell": null
+          },
+          "currency": {
+            "page": 1,
+            "quote": "Currency: USD",
+            "cell": null
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": null
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": null
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50.00",
+            "cell": null
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": null
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "Subtotal: 100.00",
+            "cell": null
+          },
+          "tax": {
+            "page": 1,
+            "quote": "Tax: 10.00",
+            "cell": null
+          },
+          "total": {
+            "page": 1,
+            "quote": "Total: 110.00",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 50.7
+    },
+    {
+      "file": "scanned.pdf",
+      "expected_invalid": false,
+      "processing_seconds": 0.098,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "amount": "100.00"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-1042",
+            "cell": null
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Acme Services",
+            "cell": null
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Customer name: Northstar Ltd",
+            "cell": null
+          },
+          "currency": {
+            "page": 1,
+            "quote": "Currency: USD",
+            "cell": null
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": null
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": null
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50.00",
+            "cell": null
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": null
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "Subtotal: 100.00",
+            "cell": null
+          },
+          "tax": {
+            "page": 1,
+            "quote": "Tax: 10.00",
+            "cell": null
+          },
+          "total": {
+            "page": 1,
+            "quote": "Total: 110.00",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 50.165
+    },
+    {
+      "file": "degraded.png",
+      "expected_invalid": false,
+      "processing_seconds": 0.092,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "amount": "100.00"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-1042",
+            "cell": null
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Acme Services",
+            "cell": null
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Customer name: Northstar Ltd",
+            "cell": null
+          },
+          "currency": {
+            "page": 1,
+            "quote": "Currency: USD",
+            "cell": null
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": null
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": null
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50.00",
+            "cell": null
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": null
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "Subtotal: 100.00",
+            "cell": null
+          },
+          "tax": {
+            "page": 1,
+            "quote": "Tax: 10.00",
+            "cell": null
+          },
+          "total": {
+            "page": 1,
+            "quote": "Total: 110.00",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 50.405
+    },
+    {
+      "file": "multipage.tiff",
+      "expected_invalid": false,
+      "processing_seconds": 0.177,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50.00",
+            "amount": "100.00"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-1042",
+            "cell": null
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Acme Services",
+            "cell": null
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Customer name: Northstar Ltd",
+            "cell": null
+          },
+          "currency": {
+            "page": 1,
+            "quote": "Currency: USD",
+            "cell": null
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": null
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": null
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50.00",
+            "cell": null
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": null
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "Subtotal: 100.00",
+            "cell": null
+          },
+          "tax": {
+            "page": 1,
+            "quote": "Tax: 10.00",
+            "cell": null
+          },
+          "total": {
+            "page": 1,
+            "quote": "Total: 110.00",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 51.91
+    },
+    {
+      "file": "invoice.xlsx",
+      "expected_invalid": false,
+      "processing_seconds": 0.003,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [
+          {
+            "description": "Consulting",
+            "quantity": "2",
+            "unit_price": "50",
+            "amount": "100"
+          }
+        ],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "INV-1042",
+            "cell": "B1"
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "2026-12-01",
+            "cell": "B2"
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Acme Services",
+            "cell": "B3"
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Northstar Ltd",
+            "cell": "B4"
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": "B5"
+          },
+          "tax": {
+            "page": 1,
+            "quote": "10.00",
+            "cell": "B6"
+          },
+          "total": {
+            "page": 1,
+            "quote": "110.00",
+            "cell": "B7"
+          },
+          "currency": {
+            "page": 1,
+            "quote": "USD",
+            "cell": "B8"
+          },
+          "line_items.0.description": {
+            "page": 1,
+            "quote": "Consulting",
+            "cell": "A10"
+          },
+          "line_items.0.quantity": {
+            "page": 1,
+            "quote": "2",
+            "cell": "B10"
+          },
+          "line_items.0.unit_price": {
+            "page": 1,
+            "quote": "50",
+            "cell": "C10"
+          },
+          "line_items.0.amount": {
+            "page": 1,
+            "quote": "100",
+            "cell": "D10"
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 0.004
+    },
+    {
+      "file": "invoice.xls",
+      "expected_invalid": false,
+      "processing_seconds": 0.004,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "INV-1042",
+            "cell": "B1"
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "2026-12-01",
+            "cell": "B2"
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Acme Services",
+            "cell": "B3"
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Northstar Ltd",
+            "cell": "B4"
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": "B5"
+          },
+          "tax": {
+            "page": 1,
+            "quote": "10.00",
+            "cell": "B6"
+          },
+          "total": {
+            "page": 1,
+            "quote": "110.00",
+            "cell": "B7"
+          },
+          "currency": {
+            "page": 1,
+            "quote": "USD",
+            "cell": "B8"
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 0.004
+    },
+    {
+      "file": "invoice.csv",
+      "expected_invalid": false,
+      "processing_seconds": 0.001,
+      "extracted": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "2026-12-01",
+        "supplier_name": "Acme Services",
+        "customer_name": "Northstar Ltd",
+        "subtotal": "100.00",
+        "tax": "10.00",
+        "total": "110.00",
+        "currency": "USD",
+        "discount": null,
+        "shipping": null,
+        "line_items": [],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "INV-1042",
+            "cell": "B1"
+          },
+          "invoice_date": {
+            "page": 1,
+            "quote": "2026-12-01",
+            "cell": "B2"
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Acme Services",
+            "cell": "B3"
+          },
+          "customer_name": {
+            "page": 1,
+            "quote": "Northstar Ltd",
+            "cell": "B4"
+          },
+          "subtotal": {
+            "page": 1,
+            "quote": "100.00",
+            "cell": "B5"
+          },
+          "tax": {
+            "page": 1,
+            "quote": "10.00",
+            "cell": "B6"
+          },
+          "total": {
+            "page": 1,
+            "quote": "110.00",
+            "cell": "B7"
+          },
+          "currency": {
+            "page": 1,
+            "quote": "USD",
+            "cell": "B8"
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 0.001
+    },
+    {
+      "file": "corrupt.pdf",
+      "expected_invalid": true,
+      "success": false,
+      "error": "Could not read document: Stream has ended unexpectedly",
+      "seconds": 0.0
+    },
+    {
+      "file": "missing-fields.pdf",
+      "expected_invalid": false,
+      "processing_seconds": 0.011,
+      "extracted": {
+        "invoice_number": "INV-MISSING",
+        "invoice_date": null,
+        "supplier_name": "Example Supplier",
+        "customer_name": null,
+        "subtotal": null,
+        "tax": null,
+        "total": null,
+        "currency": null,
+        "discount": null,
+        "shipping": null,
+        "line_items": [],
+        "sources": {
+          "invoice_number": {
+            "page": 1,
+            "quote": "Invoice number: INV-MISSING",
+            "cell": null
+          },
+          "supplier_name": {
+            "page": 1,
+            "quote": "Supplier name: Example Supplier",
+            "cell": null
+          }
+        },
+        "uncertain_fields": []
+      },
+      "invoice_count": 1,
+      "expected_invoice_count": 1,
+      "fields_correct": 8,
+      "field_count": 8,
+      "success": true,
+      "seconds": 0.892
+    }
+  ],
+  "single_invoice_count_accuracy": 1.0,
+  "evaluation_mode": "Initial full run with missing-fields.pdf retested after a targeted fix; unaffected measurements retained",
+  "initial_summary": {
+    "field_accuracy": 0.9772727272727273,
+    "document_success_rate": 0.9090909090909091,
+    "document_failure_rate": 0.09090909090909094
+  },
+  "large_pdf_ingestion": {
+    "pages": 1000,
+    "seconds": 0.367,
+    "pages_per_second": 2724.09,
+    "scope": "Digital text ingestion only; excludes OCR, LLM extraction, indexing and queue time"
+  },
+  "search": {
+    "documents": 4,
+    "queries": 8,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "mean_seconds": 0.017531917374753903,
+    "p95_seconds": 0.018208749999757856,
+    "indexing_seconds": 0.4108652880004229,
+    "scope": "Four synthetic topics; dense+BM25 fusion and real MiniLM reranking; local Qdrant"
+  }
+}
