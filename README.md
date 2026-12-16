@@ -2,12 +2,11 @@
 
 A local document intelligence application for **AI Engineer Task 1.3**. Upload PDF, JPG, PNG, TIFF, XLSX, XLS, or CSV files; extract invoice JSON; check financial arithmetic; review and correct fields; compare documents; and search their contents.
 
-**Previously verified:** 49 tests passed, 0 failures, 0 skips, with 85% Python statement coverage. The real browser workflow and a scanned-invoice workflow across the separated containers also passed. These are saved results, not tests run during this documentation update. See [test results and evaluated files](docs/evaluation.md).
+**Previously verified:** 49 tests passed, 0 failures, 0 skips, with 85% Python statement coverage. The real browser workflow and a scanned-invoice workflow across the separated containers also passed. These are saved results, not tests run during this documentation update. See [test results and evaluated files](evaluation.md).
 
 - [Architecture and data flow](architecture.md)
-- [Evaluation and limitations](docs/evaluation.md)
-- [Recorded walkthrough](docs/walkthrough.webm)
-- [Prompts, model licenses, and AI development disclosure](docs/ai-disclosure.md)
+- [Evaluation and limitations](evaluation.md)
+
 
 ## Technology and assessment coverage
 
